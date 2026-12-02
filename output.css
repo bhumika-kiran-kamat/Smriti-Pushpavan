@@ -736,6 +736,12 @@
   .bg-\[\#fffdf5\] {
     background-color: #fffdf5;
   }
+  .bg-\[length\(100\%_100\%\)\] {
+    background-color: length(100% 100%);
+  }
+  .bg-\[length\] {
+    background-color: length;
+  }
   .bg-amber-200 {
     background-color: var(--color-amber-200);
   }
