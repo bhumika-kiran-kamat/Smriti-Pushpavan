@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e9f7ff" />
+    <meta
+      name="description"
+      content="Play Memory Match: flip the cards, find all eight pairs, and test your memory."
+    />
+    <title>SMRITI PUSHPAVAN</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link href="./output.css" rel="stylesheet" />
+    <link rel="icon" href="assets/favicon.png" />
+  </head>
+  <body
+    class="bg-[url('assets/level3.png')] bg-[length:100%_100%] bg-center min-h-screen"
+  >
+    <button
+      id="restartBtn"
+      type="button"
+      onclick="window.location.href = 'home.html'"
+      class="flex absolute justify-center items-center min-h-12 gap-2 rounded-2xl px-7 py-2.5 text-base font-extrabold text-black focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4"
+    >
+      <span aria-hidden="true">🏠</span> Back to home
+    </button>
+
+    <main class="mx-auto w-full max-w-5xl px-4 pb-10 sm:px-8">
+      <section
+        class="mx-auto max-w-2xl text-center"
+        aria-labelledby="page-title"
+      >
+        <p
+          class="mb-1 text-xs font-extrabold uppercase tracking-[0.2em] text-[#323532] sm:text-sm"
+        >
+          Ready, set, remember!
+        </p>
+      </section>
+
+      <section
+        class="mx-auto mt-50 max-w-xl sm:mt-8"
+        aria-label="Game scoreboard"
+      >
+        <div
+          class="grid grid-cols-3 gap-2 rounded-[1.75rem] border border-white/90 bg-white/80 p-2.5 shadow-[0_10px_30px_rgb(49_107_125_/_10%)] backdrop-blur sm:gap-3 sm:p-3"
+        >
+          <div class="rounded-2xl bg-[#f2e1b2] px-2 py-2.5 text-center sm:py-3">
+            <p
+              class="text-[10px] font-extrabold uppercase tracking-[0.15em] text-[#ac8747] sm:text-xs"
+            >
+              Moves
+            </p>
+            <p
+              id="moves"
+              class="font-display mt-0.5 text-2xl font-extrabold leading-none text-[#8e6a31] sm:text-3xl"
+              aria-live="polite"
+            ></p>
+          </div>
+          <div class="rounded-2xl bg-[#f1c4fb] px-2 py-2.5 text-center sm:py-3">
+            <p
+              class="text-[10px] font-extrabold uppercase tracking-[0.15em] text-[#568da0] sm:text-xs"
+            >
+              Time
+            </p>
+            <p
+              id="timer"
+              class="font-display mt-0.5 text-2xl font-extrabold leading-none text-[#347d94] sm:text-3xl"
+              role="timer"
+              aria-label="Elapsed time"
+            ></p>
+          </div>
+          <div class="rounded-2xl bg-[#c4fdae] px-2 py-2.5 text-center sm:py-3">
+            <p
+              class="text-[10px] font-extrabold uppercase tracking-[0.15em] text-[#69935b] sm:text-xs"
+            >
+              Matches
+            </p>
+            <p
+              id="matches"
+              class="font-display mt-0.5 text-2xl font-extrabold text-[#4e834a] sm:text-3xl"
+              aria-live="polite"
+            >
+              <span
+                id="six"
+                class="text-base font-bold text-[#8db081] sm:text-lg"
+              >
+                / 10
+              </span>
+            </p>
+          </div>
+        </div>
+      </section>
+      <div
+        id="progressWidth"
+        class="h-10 px-4 m-5 mt-4 md:mx-45 flex justify-center items-center rounded-2xl bg-amber-200"
+      >
+        <?xml version="1.0" encoding="utf-8"?>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="icon"
+          style="
+            width: 50px;
+            height: 40px;
+            vertical-align: middle;
+            fill: #000000;
+            overflow: hidden;
+          "
+          version="1.1"
+          viewBox="0 0 1024 1024"
+        >
+          <path
+            d="M473.318929 835.054933c49.536-36.1728 108.8512-57.463467 167.509333-78.139733l14.788267 8.046933c11.7248-4.462933 16.9728-5.623467 29.866667-5.640533l30.685866-30.199467 16.520534-7.620266 4.113066-0.494934 12.672 4.352c5.0944 1.006933 11.869867 6.8096 14.5664 11.528534 7.074133 12.407467 18.628267 10.9824 29.841067 32.0256l13.7216-12.194134c3.054933-2.722133 14.4384 9.352533 16.375467 10.5216l10.376533-18.730666c2.747733-4.9664 20.539733-6.050133 22.587733-0.827734l6.749867 17.2544 8.644267-19.84c20.078933 3.285333 40.123733-12.945067 48.324266-29.8752 10.325333-21.3248 3.968-44.228267-12.100266-59.264-16.256-15.214933-39.9104-18.645333-60.484267-6.6304-7.133867-5.674667-22.263467-16.8192-31.232-18.0224l-33.467733-4.770133c-12.1856-17.425067-32.298667-28.7232-52.701867-29.252267-20.8896-0.546133-38.664533 11.246933-51.268267 28.074667-10.333867 5.5808-33.877333 5.418667-45.909333 4.258133-2.346667-0.2304-7.936-2.577067-10.8544-5.2992l-1.9968-33.604266c45.013333-13.397333 90.496-26.4704 140.151467-24.968534 94.549333 2.858667 184.251733 30.711467 263.210666 76.509867-41.5744 56.106667-78.421333 109.5936-126.446933 155.2384-118.0928 112.238933-289.902933 126.429867-424.234667 37.5552z"
+            fill="#37D5A4"
+          />
+          <path
+            d="M620.646929 590.72l1.9968 33.604267c-11.0336 45.329067-49.518933 73.6-98.321067 65.041066-0.682667-0.238933-10.871467 0.0512-10.120533 1.860267l2.2272 7.688533c-2.4832-6.664533-13.218133-14.7712-19.677867-17.058133-10.3936-3.6864-23.082667-11.861333-29.602133-22.408533-26.5728-42.999467-15.633067-92.433067 25.821867-122.9312-15.965867-21.9392-50.952533-27.511467-33.015467-45.696 4.087467-4.1472 18.525867-7.773867 23.202133-4.241067 13.917867 10.530133 20.7616 26.811733 26.862934 42.094933 17.655467-3.2512 37.341867-2.7904 56.260266 0.785067 5.3248-14.3104 13.1328-35.566933 30.967467-43.682133 7.159467-3.2512 20.155733 3.7888 22.084267 11.0592 4.898133 18.4576-29.0048 19.7632-34.807467 40.951466 20.130133 14.327467 32.093867 31.291733 36.113067 52.932267z m-102.016 11.741867c0-7.697067-6.237867-13.934933-13.934933-13.934934s-13.934933 6.237867-13.934934 13.934934 6.237867 13.934933 13.934934 13.934933 13.934933-6.237867 13.934933-13.934933z m66.688-0.298667c0-7.876267-6.391467-14.267733-14.267733-14.267733s-14.267733 6.391467-14.267734 14.267733 6.391467 14.267733 14.267734 14.267733 14.267733-6.391467 14.267733-14.267733z"
+            fill="#89C92C"
+          />
+          <path
+            d="M612.437862 746.530133c7.918933 0.529067 20.727467 6.212267 28.3904 10.385067-58.658133 20.676267-117.973333 41.966933-167.509333 78.139733l-54.9376 40.1152c-8.832 6.442667-22.903467 5.947733-27.895467-2.116266-5.0688-8.209067-1.041067-21.572267 6.929067-26.999467l63.5904-43.323733 107.8016-53.3248 43.613867-2.858667z"
+            fill="#14AB87"
+          />
+          <path
+            d="M516.429329 698.914133c8.405333 22.536533 28.714667 41.3696 52.394667 50.4832l-107.8016 53.3248c2.4832-43.588267 16.119467-83.515733 35.7376-120.866133 6.459733 2.286933 17.186133 10.3936 19.677866 17.058133z"
+            fill="#3AD5A5"
+          />
+          <path
+            d="M732.689596 721.5104l-16.520534 7.620267-30.685866 30.199466c-12.893867 0.017067-18.141867 1.1776-29.866667 5.640534l-14.788267-8.046934c-7.662933-4.1728-20.471467-9.856-28.3904-10.385066 21.376-10.5472 37.4528-30.609067 40.2176-51.694934 3.421867-26.077867-3.746133-47.931733-19.165866-65.220266 12.023467 1.160533 35.575467 1.3312 45.909333-4.258134l17.536 15.9744c22.272 18.645333 33.032533 47.8976 24.157867 74.683734l11.5968 5.495466z"
+            fill="#89C92C"
+          />
+          <path
+            d="M633.489596 629.614933c15.419733 17.28 22.587733 39.1424 19.165866 65.220267-2.7648 21.085867-18.850133 41.156267-40.2176 51.694933l-43.613866 2.858667c-23.68-9.1136-43.989333-27.938133-52.394667-50.4832l-2.2272-7.688533c-0.750933-1.809067 9.437867-2.0992 10.120533-1.860267 48.802133 8.558933 87.287467-19.712 98.321067-65.041067 2.9184 2.722133 8.507733 5.0688 10.8544 5.2992z"
+            fill="#F4F646"
+          />
+          <path
+            d="M783.369062 626.542933c11.8016 16.878933 13.192533 41.557333 3.601067 61.6448-9.130667 19.131733-26.965333 30.045867-50.176 32.827734l-4.113067 0.494933-11.5968-5.495467c8.874667-26.786133-1.885867-56.029867-24.157866-74.683733l-17.536-15.9744c12.5952-16.827733 30.378667-28.6208 51.268266-28.074667 20.411733 0.529067 40.516267 11.8272 52.701867 29.252267z"
+            fill="#F3F748"
+          />
+          <path
+            d="M848.060262 649.335467c14.600533 21.495467 20.864 50.2784 7.773867 74.939733l-7.3216 16.930133c-9.531733-1.5616-35.421867 25.463467-84.48-4.3008-2.696533-4.727467-9.472-10.5216-14.5664-11.528533l-12.672-4.352c23.210667-2.781867 41.045333-13.696 50.176-32.827733 9.591467-20.096 8.200533-44.7744-3.601067-61.6448l33.467734 4.770133c8.968533 1.2032 24.0896 12.347733 31.232 18.0224z"
+            fill="#89C92C"
+          />
+          <path
+            d="M872.320529 745.105067l-23.808-3.899734 7.3216-16.930133c13.090133-24.669867 6.8352-53.444267-7.773867-74.939733 20.573867-12.014933 44.219733-8.576 60.484267 6.6304 16.068267 15.035733 22.4256 37.9392 12.100267 59.264-8.200533 16.930133-28.253867 33.169067-48.324267 29.8752z"
+            fill="#F4F64C"
+          />
+          <path
+            d="M848.512529 741.205333l23.808 3.899734-8.644267 19.84-6.749866-17.2544c-2.039467-5.2224-19.831467-4.138667-22.587734 0.827733l-10.376533 18.730667c-1.928533-1.160533-13.312-13.2352-16.375467-10.5216l-13.7216 12.194133c-11.204267-21.034667-22.7584-19.618133-29.841066-32.0256 49.058133 29.764267 74.948267 2.7392 84.48 4.3008z"
+            fill="#55B45B"
+          />
+          <path
+            d="M571.051196 602.1632m-14.267734 0a14.267733 14.267733 0 1 0 28.535467 0 14.267733 14.267733 0 1 0-28.535467 0Z"
+            fill="#5B4213"
+          />
+          <path
+            d="M504.695996 602.461867m-13.934934 0a13.934933 13.934933 0 1 0 27.869867 0 13.934933 13.934933 0 1 0-27.869867 0Z"
+            fill="#5F4812"
+          />
+          <path
+            d="M744.277862 464.4864c-17.5872-2.517333-36.778667-11.835733-53.700266-20.352-26.7776-13.482667-43.886933-39.3984-46.378667-64.708267-2.9184-29.678933 6.7072-58.973867 28.245333-77.1328l13.013334-10.973866 15.803733-13.602134 6.033067 11.460267c1.245867 2.158933 7.953067-3.0976 8.2432-5.973333l0.8704-8.635734 27.835733-8.055466 5.597867-1.160534 8.7552 22.3488c23.714133 50.500267 24.448 107.861333-3.746134 155.946667l-10.5728 20.8384z m-63.556266-115.456c0-6.2464-5.060267-11.306667-11.306667-11.306667s-11.306667 5.060267-11.306667 11.306667 5.060267 11.306667 11.306667 11.306667 11.306667-5.060267 11.306667-11.306667z m51.242666 2.824533c0-7.296-5.9136-13.2096-13.2096-13.2096s-13.2096 5.9136-13.2096 13.2096 5.9136 13.2096 13.2096 13.2096 13.2096-5.9136 13.2096-13.2096z"
+            fill="#FDC610"
+          />
+          <path
+            d="M892.450662 284.279467l-52.6592-14.062934c-13.124267-3.5072-29.329067-5.230933-43.2896-5.1456l8.772267-34.8672 12.919467-48.64c4.445867-1.6128 10.624-5.6064 15.428266-10.9056 23.168-25.608533 64.7936-35.566933 94.506667-17.143466 22.1952 13.755733 28.885333 41.5488 20.369067 64.196266-9.659733 25.693867-28.074667 43.409067-48.827734 59.741867l-7.236266 6.8352z"
+            fill="#B6E3FD"
+          />
+          <path
+            d="M818.202129 181.572267l-12.919467 48.64-8.772266 34.8672-46.660267 0.2816-5.597867 1.160533c-24.9344-45.4144-46.5152-102.954667-3.720533-129.646933 14.378667-8.968533 36.292267-7.1936 51.285333 2.850133 13.1328 8.797867 23.159467 24.576 26.402134 41.847467z"
+            fill="#96D4F8"
+          />
+          <path
+            d="M796.501862 265.070933c36.241067 63.035733 33.066667 142.4896-4.241066 206.276267l-47.991467-6.8608 10.5728-20.8384c28.194133-48.085333 27.460267-105.454933 3.746133-155.946667l-8.7552-22.3488 46.660267-0.2816z"
+            fill="#733324"
+          />
+          <path
+            d="M839.799996 270.216533l11.3152 20.957867c25.924267 59.400533 16.6656 127.249067-18.133334 180.027733-13.2096 2.0224-27.5456 2.030933-40.712533 0.145067 37.307733-63.786667 40.482133-143.240533 4.241067-206.276267 13.969067-0.085333 30.165333 1.6384 43.2896 5.1456z"
+            fill="#FDC81F"
+          />
+          <path
+            d="M892.450662 284.279467c1.4848 2.4576 6.237867 8.0896 9.591467 9.216 17.604267 51.669333 12.936533 106.581333-8.891733 158.404266-19.421867 8.7296-38.656 16-60.1856 19.293867 34.798933-52.778667 44.0576-120.618667 18.133333-180.027733l-11.3152-20.957867 52.6592 14.062933z"
+            fill="#783527"
+          />
+          <path
+            d="M951.859729 349.2864l0.4608 39.6288-8.558933 15.573333c-12.4416 22.638933-29.525333 37.9392-50.6112 47.4112 21.828267-51.8144 26.496-106.7264 8.891733-158.404266 20.258133 6.801067 41.975467 32.128 49.8176 55.790933z"
+            fill="#FBC41B"
+          />
+          <path
+            d="M716.399462 274.568533l-0.8704 8.635734c-0.290133 2.875733-6.997333 8.132267-8.2432 5.973333l-6.033066-11.460267c-1.5872-43.5456-37.7088-40.448-36.206934-54.050133 1.860267-16.776533 43.042133 1.536 51.345067 50.901333z"
+            fill="#6D3826"
+          />
+          <path
+            d="M685.457596 291.310933l-13.013334 10.973867c-5.9136-47.266133-60.3648-29.277867-53.563733-46.754133 5.7088-14.660267 55.620267-1.757867 66.577067 35.780266z"
+            fill="#713824"
+          />
+          <path
+            d="M952.320529 388.9152l-0.4608-39.6288 41.873067 23.261867-41.412267 16.366933z"
+            fill="#6F3423"
+          />
+          <path
+            d="M718.754662 351.854933m-13.2096 0a13.2096 13.2096 0 1 0 26.4192 0 13.2096 13.2096 0 1 0-26.4192 0Z"
+            fill="#703511"
+          />
+          <path
+            d="M669.414929 349.0304m-11.306667 0a11.306667 11.306667 0 1 0 22.613334 0 11.306667 11.306667 0 1 0-22.613334 0Z"
+            fill="#71390A"
+          />
+          <path
+            d="M360.192529 405.905067c11.648 19.899733 5.393067 44.407467 17.979733 46.498133-1.4848-0.725333-8.558933 3.464533-8.6016 5.802667l-0.5888 31.931733c-0.401067 21.521067-14.532267 45.2864-22.954666 65.672533l-25.531734 25.8304c-15.530667 15.709867-37.853867 32.904533-60.0576 37.828267l-35.524266 7.876267c-29.0816 6.4512-61.4144-4.514133-91.776-13.738667l5.12-8.277333c43.733333-95.650133 99.84-183.458133 170.513066-265.591467 20.693333 20.821333 38.698667 44.398933 51.438934 66.167467z m-32.008533 29.277866c0-16.622933-13.474133-30.097067-30.097067-30.097066s-30.097067 13.474133-30.097067 30.097066 13.474133 30.097067 30.097067 30.097067 30.097067-13.474133 30.097067-30.097067z m-18.193067 116.872534c17.1776-7.748267 17.809067-28.347733 10.5728-40.1664-8.618667-14.08-25.326933-19.6352-41.514667-11.758934-15.5136 7.543467-17.7664 27.818667-10.530133 40.4992 7.5008 13.1328 24.661333 19.012267 41.472 11.426134z m-70.280533 10.794666c0-16.7424-13.568-30.3104-30.3104-30.3104s-30.3104 13.568-30.3104 30.3104 13.568 30.3104 30.3104 30.3104 30.3104-13.568 30.3104-30.3104z"
+            fill="#FB534B"
+          />
+          <path
+            d="M213.606929 295.714133c28.5184 5.981867 53.572267 16.708267 78.267733 33.442134C229.120529 417.058133 160.572262 491.434667 79.275196 557.550933c-14.3616 18.184533-41.8816-45.277867-44.3648-75.477333l-2.901334-35.2c6.801067-22.058667 9.002667-49.834667 23.108267-68.5824l24.465067-32.503467c12.9536-17.211733 34.551467-30.711467 55.159466-39.04 9.7536-3.9424 23.714133-8.490667 32-9.966933 13.943467-2.4832 34.500267-3.6608 46.882134-1.066667z m22.101333 62.941867c0-16.5376-13.405867-29.943467-29.943466-29.943467s-29.943467 13.405867-29.943467 29.943467 13.405867 29.943467 29.943467 29.943467 29.943467-13.405867 29.943466-29.943467z m-89.198933 27.281067c0-16.452267-13.3376-29.7984-29.7984-29.7984s-29.7984 13.3376-29.7984 29.7984 13.3376 29.7984 29.7984 29.7984 29.7984-13.3376 29.7984-29.7984z m-14.685867 88.618666c0-16.6656-13.508267-30.173867-30.173866-30.173866s-30.173867 13.508267-30.173867 30.173866 13.508267 30.173867 30.173867 30.173867 30.173867-13.508267 30.173866-30.173867z"
+            fill="#FC524B"
+          />
+          <path
+            d="M360.192529 405.905067c-12.740267-21.768533-30.7456-45.354667-51.438933-66.167467C238.080529 421.870933 181.973862 509.678933 138.240529 605.329067c-24.9856-8.6528-47.325867-24.149333-58.965333-47.778134 81.3056-66.107733 149.853867-140.4928 212.599466-228.394666-24.695467-16.733867-49.749333-27.460267-78.267733-33.442134 16-30.7712 48.187733-47.2832 84.1984-42.069333 6.894933-7.0912 8.533333-25.873067-0.4608-30.779733-9.386667-5.12-16.6912-14.865067-15.453867-22.152534 1.467733-8.644267 10.4192-18.013867 17.2544-19.310933 6.6304-1.2544 23.202133 8.917333 22.8608 15.761067l-3.0208 59.7504c21.1456 8.072533 41.582933 25.378133 53.7856 43.3408l37.5296-10.5728c7.560533-2.133333 19.6864-5.384533 27.101867-4.522667 6.459733 0.7424 14.097067 12.8256 13.994667 20.616533-0.085333 6.877867-7.936 16.4608-13.525334 17.186134-22.528 2.935467-24.772267-25.472-58.632533-5.512534 10.368 33.8432 1.7408 63.547733-19.0464 88.456534z"
+            fill="#6B2E25"
+          />
+          <path
+            d="M378.163729 452.4032c6.2464 1.450667 15.931733 4.9152 21.5552 8.430933 4.992 3.1232 5.0688 20.155733 0.008533 23.253334-9.412267 5.768533-21.435733 6.510933-30.762666 6.050133l0.5888-31.931733c0.042667-2.338133 7.125333-6.519467 8.6016-5.802667z"
+            fill="#6F2F23"
+          />
+          <path
+            d="M260.420796 619.4688l2.688 21.5296c0.366933 3.950933-3.464533 11.784533-6.562134 14.344533-3.089067 2.551467-15.786667 3.2512-18.568533 0.384-5.486933-5.666133-11.349333-19.106133-13.0816-28.381866l35.524267-7.876267z"
+            fill="#683024"
+          />
+          <path
+            d="M32.000529 446.8736l2.901333 35.2-27.195733-3.1488c-10.939733-1.8688-9.5744-27.656533-0.042667-29.405867l24.328534-2.6368z"
+            fill="#6A2D21"
+          />
+          <path
+            d="M166.724796 296.7808c-8.285867 1.476267-22.2464 6.024533-32 9.966933-4.872533-10.3168-6.212267-25.096533 1.066666-33.9968 3.5072-4.292267 20.701867-4.036267 22.852267 1.024l8.081067 23.005867z"
+            fill="#74372C"
+          />
+          <path
+            d="M346.018662 555.810133c8.285867 5.1968 14.523733 13.6704 16.622934 19.8912 2.030933 6.007467-11.1616 21.1968-16.9728 18.466134l-25.181867-12.526934 25.531733-25.8304z"
+            fill="#703527"
+          />
+          <path
+            d="M79.565329 345.787733l-24.465067 32.503467c-11.042133-8.840533-22.3232-24.4736-9.540266-37.751467 6.161067-6.4 24.917333-0.529067 34.005333 5.248z"
+            fill="#6B2D20"
+          />
+          <path
+            d="M209.399996 562.850133m-30.3104 0a30.3104 30.3104 0 1 0 60.6208 0 30.3104 30.3104 0 1 0-60.6208 0Z"
+            fill="#5F2A25"
+          />
+          <path
+            d="M298.086929 435.182933m-30.097067 0a30.097067 30.097067 0 1 0 60.194134 0 30.097067 30.097067 0 1 0-60.194134 0Z"
+            fill="#692F27"
+          />
+          <path
+            d="M309.990929 552.055467c-16.810667 7.586133-33.9712 1.706667-41.472-11.426134-7.236267-12.680533-4.983467-32.955733 10.530133-40.4992 16.187733-7.876267 32.887467-2.321067 41.514667 11.758934 7.236267 11.818667 6.6048 32.418133-10.5728 40.1664z"
+            fill="#6C3329"
+          />
+          <path
+            d="M101.649596 474.555733m-30.173867 0a30.173867 30.173867 0 1 0 60.347733 0 30.173867 30.173867 0 1 0-60.347733 0Z"
+            fill="#682F26"
+          />
+          <path
+            d="M205.764796 358.656m-29.943467 0a29.943467 29.943467 0 1 0 59.886933 0 29.943467 29.943467 0 1 0-59.886933 0Z"
+            fill="#693127"
+          />
+          <path
+            d="M116.710929 385.937067m-29.7984 0a29.7984 29.7984 0 1 0 59.5968 0 29.7984 29.7984 0 1 0-59.5968 0Z"
+            fill="#632F26"
+          />
+        </svg>
+        <div class="h-4 bg-amber-500 rounded-full" style="width: 100%">
+          <div
+            id="progress"
+            class="h-4 bg-green-500 rounded-full"
+            style="width: 0%"
+          ></div>
+        </div>
+      </div>
+
+      <section class="mx-auto mt-6 max-w-[530px] sm:mt-8" id="memoryCards">
+        <div
+          id="game-grid"
+          class="garden-board grid grid-cols-4 grid-rows-5 gap-2.5 bg-[#34d399] border-4 border-[#10b981] rounded-[2rem] p-3.5 sm:gap-4 sm:p-5 h-120 w-full"
+          aria-label="4 by 4 memory card grid"
+        >
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer
+      class="mx-auto flex max-w-5xl justify-center px-4 pb-7 pt-3 text-center text-xl font-bold text-[#2a2b2b] sm:px-8"
+    ></footer>
+
+    <script src="javascript3.js" defer></script>
+  </body>
+</html>

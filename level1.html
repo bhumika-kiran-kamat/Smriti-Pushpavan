@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e9f7ff" />
+    <meta
+      name="description"
+      content="Play Memory Match: flip the cards, find all eight pairs, and test your memory."
+    />
+    <title>SMRITI PUSHPAVAN</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link href="./output.css" rel="stylesheet" />
+    <link rel="icon" href="assets/favicon.png" />
+  </head>
+  <body
+    class="bg-[url('assets/level1.png')] bg-[length:100%_100%] bg-no-repeat min-h-screen"
+  >
+    <button
+      id="restartBtn"
+      type="button"
+      onclick="window.location.href = 'home.html'"
+      class="flex absolute justify-center items-center min-h-12 gap-2 rounded-2xl px-7 py-2.5 text-base font-extrabold text-black focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4"
+    >
+      <span aria-hidden="true">🏠</span> Back to home
+    </button>
+
+    <main class="mx-auto w-full max-w-5xl px-4 pb-10 sm:px-8">
+      <section
+        class="mx-auto max-w-2xl text-center"
+        aria-labelledby="page-title"
+      >
+        <p
+          class="mb-1 text-xs font-extrabold uppercase tracking-[0.2em] text-[#323532] sm:text-sm"
+        >
+          Ready, set, remember!
+        </p>
+      </section>
+
+      <section
+        class="mx-auto mt-70 max-w-xl sm:mt-8"
+        aria-label="Game scoreboard"
+      >
+        <div
+          class="grid grid-cols-3 gap-2 rounded-[1.75rem] border border-white/90 bg-white/80 p-2.5 shadow-[0_10px_30px_rgb(49_107_125_/_10%)] backdrop-blur sm:gap-3 sm:p-3"
+        >
+          <div class="rounded-2xl bg-[#f2e1b2] px-2 py-2.5 text-center sm:py-3">
+            <p
+              class="text-[10px] font-extrabold uppercase tracking-[0.15em] text-[#ac8747] sm:text-xs"
+            >
+              Moves
+            </p>
+            <p
+              id="moves"
+              class="font-display mt-0.5 text-2xl font-extrabold leading-none text-[#8e6a31] sm:text-3xl"
+              aria-live="polite"
+            ></p>
+          </div>
+          <div class="rounded-2xl bg-[#f1c4fb] px-2 py-2.5 text-center sm:py-3">
+            <p
+              class="text-[10px] font-extrabold uppercase tracking-[0.15em] text-[#568da0] sm:text-xs"
+            >
+              Time
+            </p>
+            <p
+              id="timer"
+              class="font-display mt-0.5 text-2xl font-extrabold leading-none text-[#347d94] sm:text-3xl"
+              role="timer"
+              aria-label="Elapsed time"
+            ></p>
+          </div>
+          <div class="rounded-2xl bg-[#c4fdae] px-2 py-2.5 text-center sm:py-3">
+            <p
+              class="text-[10px] font-extrabold uppercase tracking-[0.15em] text-[#69935b] sm:text-xs"
+            >
+              Matches
+            </p>
+            <p
+              id="matches"
+              class="font-display mt-0.5 text-2xl font-extrabold text-[#4e834a] sm:text-3xl"
+              aria-live="polite"
+            >
+              <span
+                id="six"
+                class="text-base font-bold text-[#8db081] sm:text-lg"
+              >
+                / 6
+              </span>
+            </p>
+          </div>
+        </div>
+      </section>
+      <div
+        id="progressWidth"
+        class="h-10 px-4 m-5 mt-4 md:mx-45 flex justify-center items-center rounded-2xl bg-amber-200 max-w-[600px]"
+      >
+        <?xml version="1.0" encoding="utf-8"?>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="icon"
+          style="
+            width: 50px;
+            height: 40px;
+            vertical-align: middle;
+            fill: #000000;
+            overflow: hidden;
+          "
+          version="1.1"
+          viewBox="0 0 1024 1024"
+        >
+          <path
+            d="M496 432q0-16 16-16t16 16v528q0 16-16 16t-16-16z"
+            fill="#6F8549"
+          />
+          <path
+            d="M484 608h56q12 0 12 12t-12 12h-56q-12 0-12-12t12-12z m0 176h56q12 0 12 12t-12 12h-56q-12 0-12-12t12-12z"
+            fill="#B2B66A"
+          />
+          <path
+            d="M500 432V160h24v272z m0-72q-92-48-140-120l20-16q48 72 144 112z m0-72q-56-64-80-128l24-8q24 64 80 112z m0 72q100-44 156-108l20 16q-60 68-152 116z m0-80q52-60 80-96l20 12q-28 48-76 108z m-140 56l156 60-8 24-156-60z m304 28l-148 68-8-24 148-68z"
+            fill="#92764E"
+          />
+          <path
+            d="M512 48c-44 40-40 96 0 128 40-32 44-88 0-128z m-116 32c-8 60 4 104 36 128 24-52 8-96-36-128z m-96 72c4 60 36 100 80 112 12-44-20-88-80-112z m328-48c-48 32-68 80-52 128 40-28 64-72 52-128z m100 80c-60 16-100 60-96 108 52-12 88-52 96-108z m-460 100c24 60 76 92 128 88-12-52-60-84-128-88z m488 32c-68 0-116 32-132 80 56 8 108-24 132-80z"
+            fill="#B59A73"
+          />
+          <path
+            d="M464 956c-48-192-216-372-368-460 184 20 344 168 380 428q8 40-12 32z"
+            fill="#8EA34E"
+          />
+          <path
+            d="M560 956c52-252 212-440 368-540-192 40-348 236-380 508q-8 40 12 32z"
+            fill="#448568"
+          />
+        </svg>
+        <div class="h-4 bg-amber-500 rounded-full" style="width: 100%">
+          <div
+            id="progress"
+            class="h-4 bg-green-500 rounded-full"
+            style="width: 0%"
+          ></div>
+        </div>
+      </div>
+
+      <section class="mx-auto mt-2 max-w-[530px] sm:mt-5" id="memoryCards">
+        <div
+          id="game-grid"
+          class="garden-board grid grid-cols-4 grid-rows-3 gap-2.5 bg-[#34d399] border-4 border-[#10b981] rounded-[2rem] p-3.5 sm:gap-4 sm:p-5 h-120 w-full"
+          aria-label="4 by 4 memory card grid"
+        >
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+          <div
+            class="box relative transition-transform duration-500 [transform-style:preserve-3d]"
+          >
+            <div
+              class="frontface text-3xl sm:text-4xl lg:text-5xl [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl text-[#ea580c] font-extrabold"
+            >
+              ?
+            </div>
+            <div
+              class="backface text-2xl sm:text-4xl md:text-5xl rotate-y-180 [backface-visibility:hidden] absolute flex justify-center items-center inset-0 bg-[#fffbeb] border-2 border-[#fb923c] rounded-2xl"
+            ></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer
+      class="mx-auto flex max-w-5xl justify-center px-4 pb-7 pt-3 text-center text-xl font-bold text-[#2a2b2b] sm:px-8"
+    ></footer>
+
+    <script src="javascript1.js" defer></script>
+  </body>
+</html>

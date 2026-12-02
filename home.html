@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#a9def3" />
+    <meta
+      name="description"
+      content="Choose a garden path and play Memory Meadow."
+    />
+    <title>SMRITI PUSHPAVAN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link href="./output.css" rel="stylesheet" />
+    <link rel="icon" href="assets/favicon.png" />
+  </head>
+  <body
+    class="bg-[url(assets/choice.png)] bg-[length:100%_100%] bg-center bg-no-repeat min-h-screen"
+  >
+    <main>
+      <span class="home-flora home-flora-left" aria-hidden="true">🌷 🌼</span>
+      <span class="home-flora home-flora-right" aria-hidden="true">🌻 🌸</span>
+      <span class="home-firefly home-firefly-one" aria-hidden="true">🦋</span>
+      <span class="home-firefly home-firefly-two" aria-hidden="true">🐞</span>
+      <span class="home-firefly home-firefly-three" aria-hidden="true">✦</span>
+
+      <div class="home-content mx-auto w-full max-w-3xl pt-32 md:pt-140">
+        <nav
+          class="grid grid-cols-1 md:grid-cols-2 gap-10"
+          aria-label="Choose a level"
+        >
+          <a class="home-level-card mb-10 gap-10" href="./level1.html">
+            <span class="home-scene home-scene-bloom" aria-hidden="true"
+              >🌻</span
+            >
+            <span class="home-level-copy">
+              <span class="home-level-number">Level 1</span>
+              <span class="home-level-name">Meadow Bloom</span>
+            </span>
+            <span class="home-go" aria-hidden="true">›</span>
+          </a>
+          <a class="home-level-card mb-10 gap-10" id="level2">
+            <span class="home-scene home-scene-flowers" aria-hidden="true"
+              >💐</span
+            >
+            <span class="home-level-copy">
+              <span class="home-level-number">Level 2</span>
+              <span class="home-level-name">Flower Garden</span>
+            </span>
+            <span class="home-go" aria-hidden="true">›</span>
+          </a>
+          <a class="home-level-card gap-10 mb-10" id="level3">
+            <span class="home-scene home-scene-bugs" aria-hidden="true"
+              >🐝</span
+            >
+            <span class="home-level-copy">
+              <span class="home-level-number">Level 3</span>
+              <span class="home-level-name">Bug Wonderland</span>
+            </span>
+            <span class="home-go" aria-hidden="true">›</span>
+          </a>
+          <a class="home-level-card mb-10 gap-10" id="level4">
+            <span class="home-scene home-scene-enchanted" aria-hidden="true"
+              >🪄</span
+            >
+            <span class="home-level-copy">
+              <span class="home-level-number">Level 4</span>
+              <span class="home-level-name">Enchanted Garden</span>
+            </span>
+            <span class="home-go" aria-hidden="true">›</span>
+          </a>
+        </nav>
+
+        <button class="home-garden-button" id="opengarden" type="button">
+          <span aria-hidden="true">🌱</span> MY GARDEN
+        </button>
+      </div>
+    </main>
+    <script src="home.js"></script>
+  </body>
+</html>
