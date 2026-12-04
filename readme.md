@@ -46,12 +46,11 @@ Smriti Pushpavan is a garden-themed memory matching game that makes memory chall
 7. Visit your virtual garden to explore your progress.
 8. Replay levels and improve your performance.
 
-## 🙌 Acknowledgement
+
 
 ## 🙌 Acknowledgement
 
 This project was independently designed and developed by me. AI tools including ChatGPT, GitHub Copilot, and Gemini were used for brainstorming, coding assistance, learning support, and image generation.
 
----
 
 **Smriti Pushpavan – Where Every Match Helps Your Gardens Grow! 🌱**
