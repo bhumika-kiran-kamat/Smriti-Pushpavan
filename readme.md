@@ -1,6 +1,6 @@
 # 🌸 Smriti Pushpavan
 
-### Match • Grow • Bloom 🌱
+### • Match • Grow • Bloom 🌱
 
 ## 🌿 Introduction
 
@@ -37,7 +37,7 @@ Smriti Pushpavan is a garden-themed memory matching game that makes memory chall
 
 ## 🎮 User Instructions
 
-1. Open the website and click **Start Game**.
+1. Open the website and click **Play Now**.
 2. Select a level to begin.
 3. Flip two cards at a time to find matching pairs.
 4. Remember the positions of the symbols.
